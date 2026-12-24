@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<!--
+  LECCIÓN 04 — Enlaces, imágenes y figuras
+  Objetivo: dominar los enlaces (el corazón de la web) y las imágenes.
+
+  CONCEPTO CLAVE: sin enlaces no habría "web" — la web es una red de
+  documentos conectados. Los enlaces son la base de la navegación.
+
+  TIPOS DE RUTAS:
+  - Absoluta:     https://ejemplo.com/pagina.html
+  - Relativa:     /carpeta/pagina.html   (desde la raíz del sitio)
+  - Relativa:     pagina.html            (mismo directorio)
+  - Relativa:     ../subir/pagina.html   (subir un nivel)
+  - Ancla local:  #seccion               (dentro del mismo documento)
+-->
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lección 04 — Enlaces e Imágenes</title>
+</head>
+<body>
+
+  <h1>Enlaces e imágenes</h1>
+
+  <h2>Enlaces básicos</h2>
+  <!-- El texto del enlace debe describir el destino, no "haz clic aquí" -->
+  <p>Visita la <a href="https://www.w3.org/">W3C</a> para leer los estándares web.</p>
+
+  <!-- target="_blank" abre en pestaña nueva.
+       SIEMPRE debe ir con rel="noopener noreferrer" por seguridad:
+       - noopener:   evita que la nueva pestaña acceda a window.opener
+       - noreferrer: no envía el referer al destino -->
+  <p>
+    <a href="https://developer.mozilla.org/es/"
+       target="_blank"
+       rel="noopener noreferrer">
+      MDN Web Docs (se abre en pestaña nueva)
+    </a>
+  </p>
+
+  <h2>Enlace a un ancla (sección interna)</h2>
+  <p>Ve directo a <a href="#seccion-final">la sección final</a>.</p>
+
+  <h2>Enlace de correo y teléfono</h2>
+  <!-- mailto: abre el cliente de correo. Puede añadir asunto y cuerpo. -->
+  <p>
+    <a href="mailto:contacto@ejemplo.com?subject=Hola&body=Me%20interesa...">
+      Enviar correo
+    </a>
+  </p>
+
+  <!-- tel: en móviles inicia una llamada -->
+  <p><a href="tel:+34600111222">Llamar al 600 111 222</a></p>
+
+  <h2>Enlace de descarga</h2>
+  <!-- El atributo download sugiere descargar el recurso en lugar de navegarlo -->
+  <p><a href="/archivos/guia.pdf" download="guia-html5.pdf">Descargar guía (PDF)</a></p>
+
+  <h2>Imágenes</h2>
+  <!-- alt es OBLIGATORIO en imágenes informativas.
+       - Imagen informativa: alt describe el contenido.
+       - Imagen decorativa: alt="" (vacío). Los lectores de pantalla la ignoran.
+       - NUNCA: alt="imagen de un gato" → alt="Gato gris durmiendo en un sofá". -->
+  <img src="https://via.placeholder.com/400x200/0066cc/ffffff?text=Imagen+de+ejemplo"
+       alt="Imagen de ejemplo con fondo azul y texto blanco"
+       width="400"
+       height="200">
+
+  <!-- width y height en el HTML evitan el "layout shift" (CLS) cuando la
+       imagen carga. Mejora la experiencia de usuario y el SEO. -->
+
+  <h2>Figura con descripción (&lt;figure&gt; + &lt;figcaption&gt;)</h2>
+  <!-- <figure> agrupa una imagen con su leyenda. Se pueden mover juntas. -->
+  <figure>
+    <img src="https://via.placeholder.com/300x200/333333/ffffff?text=Diagrama"
+         alt="Diagrama de la arquitectura cliente-servidor"
+         width="300"
+         height="200">
+    <figcaption>Figura 1: Arquitectura cliente-servidor.</figcaption>
+  </figure>
+
+  <h2>Imágenes responsive</h2>
+  <!-- <picture> permite servir formatos distintos según el soporte -->
+  <picture>
+    <source srcset="https://via.placeholder.com/800x400/000000/ffffff?text=Grande"
+            media="(min-width: 800px)">
+    <source srcset="https://via.placeholder.com/400x200/000000/ffffff?text=Pequeña"
+            media="(min-width: 400px)">
+    <img src="https://via.placeholder.com/200x100/000000/ffffff?text=Default"
+         alt="Ejemplo de imagen responsive">
+  </picture>
+
+  <h2>Mapa de imagen (áreas clicables)</h2>
+  <!-- <map> + <area>: zonas específicas de una imagen son enlaces -->
+  <img src="https://via.placeholder.com/300x150"
+       alt="Mapa con dos zonas clicables"
+       usemap="#mapa-ejemplo">
+
+  <map name="mapa-ejemplo">
+    <area shape="rect" coords="0,0,150,150"
+          href="#izquierda" alt="Ir a la izquierda">
+    <area shape="rect" coords="150,0,300,150"
+          href="#derecha" alt="Ir a la derecha">
+  </map>
+
+  <h2 id="seccion-final">Sección final</h2>
+  <p>Has llegado gracias al enlace de ancla.</p>
+
+</body>
+</html>

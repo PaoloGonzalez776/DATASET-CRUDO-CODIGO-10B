@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<!--
+  LECCIÓN 03 — Listas y tablas
+  Objetivo: dominar las tres listas HTML y las tablas semánticas.
+
+  LISTAS:
+  - <ul> → lista SIN orden (el orden no importa).
+  - <ol> → lista ORDENADA (el orden importa; admite <ol reversed>, start, type).
+  - <dl> → lista de DEFINICIONES (término → descripción).
+
+  TABLAS:
+  - Solo para DATOS TABULARES. Nunca para maquetar diseño (eso lo hace CSS).
+  - Estructura semántica: <thead>, <tbody>, <tfoot>.
+  - <th> para encabezados, <td> para datos.
+  - <caption> para el título de la tabla (accesibilidad).
+-->
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lección 03 — Listas y Tablas</title>
+</head>
+<body>
+
+  <h1>Listas y tablas</h1>
+
+  <h2>Lista no ordenada (&lt;ul&gt;)</h2>
+  <ul>
+    <li>Manzana</li>
+    <li>Plátano</li>
+    <li>Naranja</li>
+  </ul>
+
+  <h2>Lista ordenada (&lt;ol&gt;)</h2>
+  <!-- El orden aquí SÍ importa: pasos de un proceso -->
+  <ol>
+    <li>Precalentar el horno a 180°C</li>
+    <li>Mezclar los ingredientes</li>
+    <li>Hornear durante 25 minutos</li>
+  </ol>
+
+  <!-- Atributos útiles en <ol> -->
+  <ol start="5"> <!-- empieza en 5 -->
+    <li>Paso cinco</li>
+    <li>Paso seis</li>
+  </ol>
+
+  <h2>Listas anidadas</h2>
+  <ul>
+    <li>Frutas
+      <!-- La sublista debe estar DENTRO del <li>, no después -->
+      <ul>
+        <li>Manzana</li>
+        <li>Plátano</li>
+      </ul>
+    </li>
+    <li>Verduras
+      <ul>
+        <li>Zanahoria</li>
+        <li>Brócoli</li>
+      </ul>
+    </li>
+  </ul>
+
+  <h2>Lista de definiciones (&lt;dl&gt;)</h2>
+  <dl>
+    <dt>HTML</dt>
+    <dd>Lenguaje de marcado para la estructura de páginas web.</dd>
+
+    <dt>CSS</dt>
+    <dd>Lenguaje de estilos para presentación visual.</dd>
+
+    <dt>JavaScript</dt>
+    <dd>Lenguaje de programación para interactividad.</dd>
+  </dl>
+
+  <h2>Tabla semántica</h2>
+  <table>
+    <!-- caption: título de la tabla. Ayuda a usuarios de lectores de pantalla -->
+    <caption>Ventas trimestrales 2024</caption>
+
+    <!-- thead: encabezados de la tabla -->
+    <thead>
+      <tr>
+        <!-- scope="col" indica que es encabezado de columna.
+             Es crucial para accesibilidad. -->
+        <th scope="col">Producto</th>
+        <th scope="col">Q1</th>
+        <th scope="col">Q2</th>
+        <th scope="col">Total</th>
+      </tr>
+    </thead>
+
+    <!-- tbody: cuerpo de datos -->
+    <tbody>
+      <tr>
+        <th scope="row">Manzanas</th>
+        <td>100</td>
+        <td>120</td>
+        <td>220</td>
+      </tr>
+      <tr>
+        <th scope="row">Naranjas</th>
+        <td>80</td>
+        <td>150</td>
+        <td>230</td>
+      </tr>
+    </tbody>
+
+    <!-- tfoot: pie de tabla (totales, resúmenes) -->
+    <tfoot>
+      <tr>
+        <th scope="row">Total</th>
+        <td>180</td>
+        <td>270</td>
+        <td>450</td>
+      </tr>
+    </tfoot>
+  </table>
+
+  <!-- colspan y rowspan: combinar celdas -->
+  <h2>Tabla con celdas combinadas</h2>
+  <table>
+    <caption>Horario de clases</caption>
+    <thead>
+      <tr>
+        <th scope="col">Hora</th>
+        <th scope="col">Lunes</th>
+        <th scope="col">Martes</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <th scope="row">09:00</th>
+        <!-- colspan=2 ocupa dos columnas -->
+        <td colspan="2">Matemáticas</td>
+      </tr>
+      <tr>
+        <th scope="row">10:00</th>
+        <td>Historia</td>
+        <td>Inglés</td>
+      </tr>
+    </tbody>
+  </table>
+
+</body>
+</html>

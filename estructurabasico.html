@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<!--
+  LECCIÓN 01 — Estructura básica de un documento HTML5
+  Objetivo: entender el esqueleto mínimo de cualquier página web
+  y por qué cada etiqueta existe.
+
+  REGLAS DE ORO DE ENTRENAMIENTO:
+  1. Todo documento HTML5 empieza con <!DOCTYPE html> (sin él, el navegador
+     entra en "quirks mode" y rompe la compatibilidad).
+  2. La etiqueta <html> debe llevar el atributo lang. Es obligatorio por
+     accesibilidad (los lectores de pantalla lo usan para elegir voz).
+  3. <head> contiene METADATOS (no se ve en pantalla).
+  4. <body> contiene el CONTENIDO VISIBLE.
+  5. La codificación UTF-8 debe declararse en los primeros 1024 bytes.
+-->
+<html lang="es">
+<head>
+  <!-- charset PRIMERO: el navegador debe saber cómo leer los bytes -->
+  <meta charset="UTF-8">
+
+  <!-- viewport: esencial para diseño responsive en móviles.
+       width=device-width → ancho igual al del dispositivo
+       initial-scale=1.0  → sin zoom inicial -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <!-- El título aparece en la pestaña y en resultados de búsqueda.
+       Es OBLIGATORIO y debe ser único por página (SEO + accesibilidad). -->
+  <title>Lección 01 — Estructura Básica</title>
+
+  <!-- Descripción: la usan los buscadores para el snippet de resultados -->
+  <meta name="description" content="Aprende la estructura mínima de un documento HTML5 válido.">
+</head>
+<body>
+  <!-- Contenido visible -->
+  <h1>Mi primera página HTML5</h1>
+  <p>Este es un párrafo de texto dentro del cuerpo del documento.</p>
+</body>
+</html>
